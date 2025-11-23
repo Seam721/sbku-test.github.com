@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Three Link Project</title>
+    <style>
+        body {
+            background-color: blue;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        .nav a {
+            display: inline-block;
+            margin: 20px;
+            padding: 15px 25px;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        /* HOME PAGE STYLE */
+        .home {
+            background: green;
+            color: blue;
+        }
+        .home:hover {
+            background: green;
+            color: white;
+            font-size: 20px;
+        }
+
+        /* DOWNLOAD PAGE STYLE */
+        .download {
+            background: red;
+            color: white;
+        }
+        .download:hover {
+            background: yellow;
+            color: black;
+        }
+
+        /* HELP PAGE STYLE */
+        .help {
+            background: green;
+            color: blue;
+        }
+        .help:hover {
+            background: green;
+            color: white;
+        }
+
+        #caption {
+            margin-top: 40px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        #balloons {
+            display: none;
+            font-size: 50px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="#" class="home" ondblclick="showBalloons()" onclick="showCaption('home')">Home Page</a>
+        <a href="#" class="download" onclick="showCaption('download')">Download</a>
+        <a href="#" class="help" onclick="showCaption('help')">Help</a>
+    </div>
+
+    <div id="caption">Welcome!</div>
+    <div id="balloons"> 🎈🎈🎈🎈🎈 </div>
+
+    <script>
+        function showCaption(type) {
+            document.getElementById("balloons").style.display = "none";
+
+            if(type === 'home') {
+                document.getElementById("caption").innerText = "Welcome to Homepage";
+            }
+            if(type === 'download') {
+                document.getElementById("caption").innerText = "What are you want to download?";
+            }
+            if(type === 'help') {
+                document.getElementById("caption").innerText = "What can I help you?";
+            }
+        }
+
+        function showBalloons() {
+            document.getElementById("balloons").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
